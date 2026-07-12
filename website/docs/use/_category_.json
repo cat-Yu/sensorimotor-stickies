@@ -1,0 +1,8 @@
+{
+  "label": "Use Stickies",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "You have physical Stickies but no firmware installed and no app set up yet. Flash firmware, attach Stickies to the body, connect to the companion app, and run a session."
+  }
+}

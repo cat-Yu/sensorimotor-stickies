@@ -1,0 +1,8 @@
+{
+  "label": "Develop Stickies",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "description": "The exposed BLE API for building your own software on top of Sensorimotor Stickies, and existing reference implementations."
+  }
+}
