@@ -45,7 +45,7 @@ const config: Config = {
         docs: {
           sidebarPath: './sidebars.ts',
           editUrl:
-            'https://github.com/cat-Yu/sensorimotor-stickies/tree/main/website/',
+            'https://github.com/cat-Yu/sensorimotor-stickies/tree/documentation/website/',
         },
         blog: false,
         theme: {
