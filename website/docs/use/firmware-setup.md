@@ -23,40 +23,17 @@ The firmware flashing workflow has only been tested on macOS and Linux. Windows 
 
 1. Install [Visual Studio Code](https://code.visualstudio.com).
 2. Install the [J-Link Software and Documentation Package](https://www.segger.com/downloads/jlink/).
-3. Install the [nRF Connect for VS Code](https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-VS-Code) extension:
-   - Open VS Code.
-   - Go to the Extensions tab in the sidebar and install "nRF Connect for VS Code".
-   - Install all required dependencies when prompted.
-4. Install the toolchain via nRF Connect:
-   - Open the nRF Connect tab in VS Code, select "Manage toolchains".
-   ![Install toolchain step 1](/img/toolchain_step1.png)
-   - Click "Install Toolchain".
-   ![Install toolchain step 2](/img/toolchain_step2.png)
-5. Install the nRF Connect SDK:
-   - In the nRF Connect tab, select "Manage SDK".
-   ![Install SDK step 1](/img/SDK_step1.png)
-   - Install SDK version 3.1.1.
-   ![Install SDK step 2](/img/SDK_step2.png)
-6. Build the application:
-   - Select "Open an existing application".
-   ![Build instruction step 1](/img/build_instruction_step1.png)
-   - Locate the locate the sensing firmware/feedback firmware (e.g. `firmware/imu_ble_stream`).
-   - Select "Add build configuration" and select the Nordic SoC, the select "Generate and Build".
-   ![Build instruction step 2](/img/build_instruction_step2.png)
-   ![Build instruction step 3](/img/build_instruction_step3.png)
-   - Verify that the hex file is generated, and note its path (e.g. `firmware/imu_ble_stream/build/merged.hex`).
-   ![Hex file example](/img/hex_file_example.png)
 
 ## J-Link Setup
 
-7. Connect the pogo pin on the Sticky PCB to the J-Link:
+3. Connect the pogo pin on the Sticky PCB to the J-Link:
    - Wire `GND`, `SWDCLK`, `SWDIO`, `VDDNRF` to `GND`, `SWDCLK`, `SWDIO`, and the power supply on the J-Link.
 ![Jlink wire connection](/img/jlink_connection_placeholder.png)
 ![PCB to clip connection](/img/clip_connection_placeholder.png)
 
 ## Upload the Firmware
 
-8. Open the Segger J-Link command-line tool:
+4. Open the Segger J-Link command-line tool:
    - Launch `JLinkExe`.
    - At each prompt, type the command shown below and press the Return key.
    - Type `connect`.
