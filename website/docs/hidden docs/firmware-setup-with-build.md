@@ -29,51 +29,21 @@ The firmware flashing workflow has only been tested on macOS and Linux. Windows 
    - Install all required dependencies when prompted.
 4. Install the toolchain via nRF Connect:
    - Open the nRF Connect tab in VS Code, select "Manage toolchains".
-   ![Install toolchain step 1](/img/toolchain_step1.png)
+   ![Install toolchain step 1](/img/firmware_setup/toolchain_step1.png)
    - Click "Install Toolchain".
-   ![Install toolchain step 2](/img/toolchain_step2.png)
+   ![Install toolchain step 2](/img/firmware_setup/toolchain_step2.png)
 5. Install the nRF Connect SDK:
    - In the nRF Connect tab, select "Manage SDK".
-   ![Install SDK step 1](/img/SDK_step1.png)
+   ![Install SDK step 1](/img/firmware_setup/SDK_step1.png)
    - Install SDK version 3.1.1.
-   ![Install SDK step 2](/img/SDK_step2.png)
+   ![Install SDK step 2](/img/firmware_setup/SDK_step2.png)
 6. Build the application:
    - Select "Open an existing application".
-   ![Build instruction step 1](/img/build_instruction_step1.png)
+   ![Build instruction step 1](/img/firmware_setup/build_instruction_step1.png)
    - Locate the locate the sensing firmware/feedback firmware (e.g. `firmware/imu_ble_stream`).
    - Select "Add build configuration" and select the Nordic SoC, the select "Generate and Build".
-   ![Build instruction step 2](/img/build_instruction_step2.png)
-   ![Build instruction step 3](/img/build_instruction_step3.png)
+   ![Build instruction step 2](/img/firmware_setup/build_instruction_step2.png)
+   ![Build instruction step 3](/img/firmware_setup/build_instruction_step3.png)
    - Verify that the hex file is generated, and note its path (e.g. `firmware/imu_ble_stream/build/merged.hex`).
-   ![Hex file example](/img/hex_file_example.png)
+   ![Hex file example](/img/firmware_setup/hex_file_example.png)
 
-## J-Link Setup
-
-7. Connect the pogo pin on the Sticky PCB to the J-Link:
-   - Wire `GND`, `SWDCLK`, `SWDIO`, `VDDNRF` to `GND`, `SWDCLK`, `SWDIO`, and the power supply on the J-Link.
-![Jlink wire connection](/img/jlink_connection_placeholder.png)
-![PCB to clip connection](/img/clip_connection_placeholder.png)
-
-## Upload the Firmware
-
-8. Open the Segger J-Link command-line tool:
-   - Launch `JLinkExe`.
-   - At each prompt, type the command shown below and press the Return key.
-   - Type `connect`.
-   - Type `NRF52832_XXAA`, then type `s`.
-   - Choose the default speed by press the Return key.
-   - Type `erase` before each firmware upload.
-   - Type `loadfile <filepath>` to upload each hex file separately (`uicr_regout0_3v0.hex` and `merged.hex`).
-   - Type `reset`, then type `go`.
-   ![JLinkExe Terminal](/img/jlinkexe_terminal_placeholder.png)
-   - You can check whether the Sticky is advertising over BLE using the [nRF Connect mobile app](https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-mobile).
-   ![nRF Connect Screenshot](/img/nrf_connect_example.png)
-   - Switch power to the battery — the device is now ready to use.
-
-:::note
-Two role-specific firmware images exist: one shared across all **sensing** stickies, one shared across all **feedback** stickies (see [How It Works](/docs/intro#how-it-works)). Make sure you flash the correct one for the sticky type you're building.
-
-After flashing, each Sticky advertises with the naming convention `STICKY-XX-XXXXXX`. The middle field identifies the Sticky type: `FB` for a feedback Sticky or `SENSE` for a sensing Sticky. The final six characters are taken from the unique chip identifier and distinguish individual devices.
-:::
-
-Once every Sticky is flashed, continue to **[Using the App](/docs/use/app-usage)** to connect them and run a session.

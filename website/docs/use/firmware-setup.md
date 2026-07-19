@@ -28,23 +28,33 @@ The firmware flashing workflow has only been tested on macOS and Linux. Windows 
 
 3. Connect the pogo pin on the Sticky PCB to the J-Link:
    - Wire `GND`, `SWDCLK`, `SWDIO`, `VDDNRF` to `GND`, `SWDCLK`, `SWDIO`, and the power supply on the J-Link.
-![Jlink wire connection](/img/jlink_connection_placeholder.png)
-![PCB to clip connection](/img/clip_connection_placeholder.png)
+![Connection Overview](/img/firmware_setup/connection_overview.png)
+![Jlink Connection](/img/firmware_setup/jlink_connection.png)
+![clip Connection](/img/firmware_setup/clip_connection.png)
 
 ## Upload the Firmware
 
 4. Open the Segger J-Link command-line tool:
    - Launch `JLinkExe`.
+   ![Jlink Step1](/img/firmware_setup/jlink_step1.png)
    - At each prompt, type the command shown below and press the Return key.
-   - Type `connect`.
-   - Type `NRF52832_XXAA`, then type `s`.
-   - Choose the default speed by press the Return key.
+   - Type `connect` then type `NRF52832_XXAA` to specify the target device
+   ![Jlink Step2](/img/firmware_setup/jlink_step2.png)
+   - Type `s` for the target interface.
+   ![Jlink Step3](/img/firmware_setup/jlink_step3.png)
+   - Choose the default speed by pressing the Return key.
+   ![Jlink Step4](/img/firmware_setup/jlink_step4.png)
    - Type `erase` before each firmware upload.
-   - Type `loadfile <filepath>` to upload each hex file separately (`uicr_regout0_3v0.hex` and `merged.hex`).
-   - Type `reset`, then type `go`.
-   ![JLinkExe Terminal](/img/jlinkexe_terminal_placeholder.png)
+   ![Jlink Step5](/img/firmware_setup/jlink_step5.png)
+   - Wait for `Erasing done` and type `loadfile <filepath>` to upload each hex file separately (`uicr_regout0_3v0.hex` and `merged.hex`).
+   ![Jlink Step6-1](/img/firmware_setup/jlink_step6_1.png)
+   ![Jlink Step6-2](/img/firmware_setup/jlink_step6_2.png)
+   - After uploading, type `reset`, then type `go`.
+   ![Jlink Step7](/img/firmware_setup/jlink_step7.png)
+   - Wait for resets, then type `go`.
+   ![Jlink Step8](/img/firmware_setup/jlink_step8.png)
    - You can check whether the Sticky is advertising over BLE using the [nRF Connect mobile app](https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-mobile).
-   ![nRF Connect Screenshot](/img/nrf_connect_example.png)
+   ![nRF Connect Screenshot](/img/firmware_setup/nrf_connect_example.png)
    - Switch power to the battery — the device is now ready to use.
 
 :::note
