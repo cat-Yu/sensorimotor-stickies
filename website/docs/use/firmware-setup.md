@@ -5,7 +5,17 @@ title: Firmware Setup & Flashing
 
 # Firmware Setup & Flashing
 
-If you have physical Stickies but haven't flashed firmware onto them yet, start here. Stickies are built around the Nordic nRF52832 Bluetooth Low Energy SoC. Firmware only needs to be flashed once, after PCB assembly, over an SWD interface using a pogo-pin probe clip and a J-Link programmer.
+If you have physical Stickies but haven't flashed firmware onto them yet, start here. 
+
+:::tip[Check before you flash]
+
+Turn on the switch on the Sticky. If you see a **blinking blue light**, firmware is already flashed — skip ahead to **[Using the App](/docs/use/app-usage)**.
+
+If there's no blink, either the firmware hasn't been flashed yet (continue with this guide) or the battery is dead.
+
+:::
+
+Stickies are built around the Nordic nRF52832 Bluetooth Low Energy SoC. Firmware only needs to be flashed once, after PCB assembly, over an SWD interface using a pogo-pin probe clip and a J-Link programmer.
 
 :::info[What you'll need]
 
