@@ -20,7 +20,6 @@ Stickies are built around the Nordic nRF52832 Bluetooth Low Energy SoC. Firmware
 :::info[What you'll need]
 
 - A **J-Link programmer** ([J-Link BASE Classic from Segger](https://shop-us.segger.com/product/j%e2%80%91link-base-classic-8-08-00/)) and a **pogo-pin probe clip** ([Amazon link](https://www.amazon.com/dp/B0BYSRSZPC?ref=ppx_yo2ov_dt_b_fed_asin_title); if either product is unavailable, search Amazon for an equivalent J-Link programmer or pogo-pin/SWD probe clip).
-- **VS Code** with the nRF Connect extension and nRF Connect SDK 3.1.1 installed.
 - Comfort with a command-line tool (Segger's `JLinkExe`) — no embedded programming experience required, this guide only uses prebuilt firmware images.
 
 :::

@@ -7,8 +7,18 @@ title: Using the App
 
 This guide walks through connecting Stickies to the companion app, running a preconfigured task, and building your own task from scratch.
 
+:::tip[Check before you open the app]
+
+Turn on the switch on the Sticky. Make sure you see a **blinking blue light**, which means the firmware is successfully flashed. You can continue with this guide.
+
+If there's no blink, either the firmware hasn't been flashed yet (skip ahead to **[Firmware Setup & Flashing](/docs/use/firmware-setup)**) or the battery is dead.
+
+:::
+
 :::info[App compatibility]
+
 The companion app is currently Android-only. For best Bluetooth reliability, we recommend using an Android phone with Bluetooth 5.3 or newer. Our testing uses a Google Pixel 9A.
+
 :::
 
 ## Getting Started
@@ -27,6 +37,13 @@ The companion app is currently Android-only. For best Bluetooth reliability, we 
 7. Select **Assign** and assign that Sticky on the target limb to a body position from the dropdown menu.
 ![Body Balance Sway step 3](/img/balancesway/balance_sway_step3.png)
 8. After assigning it, turn on the next Sticky and repeat the same process. Connecting Stickies one by one helps avoid confusing devices during setup.
+
+:::tip[body attaching guide]
+
+Please refer to **[Attaching to the Body](/docs/use/attaching-to-body)** for guide to attach the Stickies onto your body.
+
+:::
+
 9. Once every Sticky is assigned, select **Continue to Calibration**.
 ![Body Balance Sway step 4](/img/balancesway/balance_sway_step4.png)
 
