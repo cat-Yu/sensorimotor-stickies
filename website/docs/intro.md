@@ -4,63 +4,84 @@ title: Overview
 slug: /intro
 ---
 
-# Sensorimotor Stickies
+# Overview of Sensorimotor Stickies
 
-**A modular, body-mounted wearable platform for real-time motion sensing and localized feedback.**
+**A reconfigurable platform for closed-loop on-body vibrotactile feedback in sensorimotor training**
 
-Sensorimotor Stickies is an open-source wearable platform designed to support rapid prototyping of closed-loop, on-body sensing and feedback applications. The system uses small wireless modules — "Stickies" — that can be placed on different body regions to sense motion, communicate over Bluetooth Low Energy, and deliver localized feedback such as vibration cues.
+Sensorimotor Stickies is a wearable platform designed to support rapid prototyping of closed-loop, on-body sensing and feedback applications. The platform consists of:
+<img
+  src={require('@site/static/img/figures/architecture-layers.png').default}
+  alt="Implementation architecture: sensing & feedback stickies and the companion app sit on top of a hardware, firmware/BLE, configuration model, and runtime stack"
+  style={{float: 'right', width: '50%', marginLeft: '1.5rem', marginBottom: '1rem', borderRadius: 'var(--ifm-global-radius)'}}
+/>
+  * sensing and feedback stickies that can be taped onto the body, and
+  * an Android companion app that communicates with and configures stickies
 
-This project is intended for researchers, students, and developers interested in wearable interaction, movement training, rehabilitation, motor learning, human-computer interaction, and body-centered feedback systems.
+The platform is implemented via:
+  * a physical wearable layer of miniaturized, low-power adhesive sensing and feedback modules designed for unobtrusive wear during active movement, 
+  * a reusable embedded layer with Bluetooth Low Energy (BLE) infrastructure for raw sensor streaming and motor control across tasks without firmware rewrites, and 
+  * a body-centered configuration model and runtime for setup, calibration, feedback authoring, and closed-loop execution during use. 
 
+See the preview video below or watch the [longer video](https://youtu.be/52ZLJSC1YV0) with more examples and details.
+<div style={{clear: 'both'}} />
 <div style={{position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden', borderRadius: 'var(--ifm-global-radius)'}}>
   <iframe
-    src="https://www.youtube.com/embed/52ZLJSC1YV0"
-    title="Sensorimotor Stickies demo video"
+    src="https://www.youtube.com/embed/ZPcI8xOqQ90"
+    title="Sensorimotor Stickies Video Preview"
     style={{position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0}}
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowFullScreen
   ></iframe>
 </div>
 
-## How It Works
+## Platform Capabilities
 
-Sensorimotor Stickies treats closed-loop, on-body sensing and feedback as a **reconfigurable platform** rather than a one-off build. The same hardware, firmware, and app can be reconfigured across tasks, users, and training goals without rewriting code.
+The platform can be used at three levels, depending on how much of it you want to reuse versus build yourself. All three start from the same physical stickies hardware.
 
-![Implementation architecture: sensing & feedback stickies and the companion app sit on top of a hardware, firmware/BLE, configuration model, and runtime stack](/img/figures/architecture-layers.png)
+### Stickies + Companion App
 
-### Three layers
+Use the full platform exactly as implemented, controlled entirely through the companion app: no code, no firmware changes. See **[Use Stickies](/docs/category/use-stickies)** for detailed instructions.
 
-**Wearable layer.** Two kinds of small, adhesive BLE modules — **sensing stickies** and **feedback stickies** — can be placed anywhere on the body as needed. A sensing sticky integrates a 6-axis IMU and an expansion port for optional add-on sensing, including a thin tactile-sensing patch. A feedback sticky integrates a motor driver and a vibrotactile motor. Each sticky is roughly 2.5 × 2.5 × 0.8 cm and weighs about 2.5 g including its detachable rechargeable LiPo battery, packaged in a breathable, water-resistant pouch and adhered with skin-safe tape (medical, kinesiology, or waterproof silicone).
+#### Sense the body-state metrics that matter for your task
 
-**Embedded layer.** Two reusable, role-specific firmware images — one shared across all sensing stickies, one shared across all feedback stickies — run on the same low-power BLE platform. Sensing firmware streams raw IMU data (and tactile data, when a tactile extension is attached) over BLE; feedback firmware receives motor commands and renders vibration patterns on-device. Because the firmware is generic, adding a new task never requires a firmware rewrite.
+Via the 6-axis IMUs and the optional tactile patch in the **sensing stickies**, the app supports tracking:
+- **Joint metrics** (2 sensing stickies on adjacent body segments) — supports 1-DoF and 2-DoF joint angles and optional angular velocity. 3-DoF joints' flexion can be tracked by treating them as a 1-DoF joint, with limited performance.
+- **Segment metrics** (1 sensing sticky) — a single segment's orientation (pitch, roll) and motion (angular velocity, linear acceleration).
+- **Tactile metrics** (tactile extension patch) — contact presence, total and peak pressure, contact area, and center-of-pressure location.
 
 <img
   src={require('@site/static/img/figures/configuration-model.png').default}
   alt="The body-centered configuration model: sensing derives states, feedback policies map states to actions via conditions, and the Task / Feedback Policy / Session Config objects compose the on-body workflow from select through calibrate to run"
   style={{float: 'right', width: '40%', marginLeft: '1.5rem', marginBottom: '1rem', borderRadius: 'var(--ifm-global-radius)'}}
 />
+#### Get real-time vibrotactile feedback
 
-**Configuration model.** A body-centered configuration model lets users specify sensing and feedback in anatomical and task-level terms rather than raw device IDs:
+Depending on the policies, vibrotactile feedback can serve as warnings, rewards, confirmations, etc. The app supports reconfiguring:
 
-- A **task** specifies which sensing stickies are needed, where they're placed on the body, what calibration motion the user performs, and which body-state metrics get computed (joint angle, segment orientation/motion, or tactile contact/pressure).
-- A **feedback policy** defines named states as conditions over those metrics, and the actions (vibration patterns on one or more feedback stickies) that should trigger when conditions are met. A task can have multiple feedback policies.
-- A **session configuration** instantiates a task with a chosen policy for a particular session — selecting feedback locations, tuning thresholds/parameters, and adjusting vibration settings — without redefining the task or authoring a new policy from scratch.
+- **Feedback location** — which feedback sticky (and so where on the body) renders the cue.
+- **Trigger condition** — the sensed state that fires it, e.g., "flexion crosses 60°" or "hand center-of-pressure drifts left."
+- **Vibration pattern** — pulse duration, repetition count, and intensity, e.g., a single long pulse versus a triple tap.
 
-<div style={{clear: 'both'}} />
+#### Example Applications
+The following tasks are authored using the companion app:
 
-### The companion app
+- **Balance training** — cueing trunk sway during standing
+- **Ergonomics** — warning on sustained poor arm elevation while sorting mail
+- **Snowboarding** — cueing knee bend hands-free during a full run
+- **CPR compression** — cueing elbow bend and hand position during chest compressions
 
-The Android companion app is the user-facing realization of this model: it walks users through selecting or authoring a task, placing and assigning stickies, running calibration, choosing or authoring a feedback policy, tuning session settings, and running the training session. See **[Using the App](/docs/use/app-usage)** for the step-by-step workflow.
+![Sensorimotor Stickies replicating a range of closed-loop training applications, including balance training, ergonomics, snowboarding, and CPR compression](/img/applications/ss-replicated-applications.gif)
 
-### Why this matters
 
-Most closed-loop sensorimotor training systems are built as task-specific one-offs, even though the underlying sensing-and-feedback stack is largely the same across applications (rehabilitation, sports technique training, ergonomics, procedural skill training like CPR compression). Sensorimotor Stickies keeps the hardware and firmware constant and pushes what changes — sensing metrics, placements, calibration, and feedback logic — up into a reusable configuration layer, so the same stickies can be patched onto the body and reconfigured for a new task in minutes.
+### Stickies + Your Own Control Layer
 
-## Applications
+Keep the prebuilt sensing/feedback firmware, but replace the companion app with your own software. Stream raw IMU and tactile data and send motor commands directly over BLE — useful if you want a custom UI, need to integrate stickies into existing research or clinical software, or want control logic beyond the companion app's task/policy model. See **[BLE API Reference](/docs/develop/ble-api)** for the GATT services and commands to build against, and **[Reference Implementations](/docs/develop/reference-implementations)** for example apps built on top of it.
 
-The same hardware and firmware have been reconfigured across a wide range of training scenarios — from collegiate athletic training to physical therapy to procedural skill training — without task-specific rewrites.
+### Stickies + Your Own Firmware & Control Layer
 
-## Where to go next
+Program the sensing/feedback firmware itself to support a new sensor using the expansion port, change on-device processing, or expose a service the current BLE API doesn't, and pair it with your own control software. See our **schematics** (TODO).
+
+## Where to Go Next
 
 - **[Use Stickies](/docs/use/firmware-setup)** — you have physical Stickies: flash firmware, attach them to the body, connect to the companion app, and run a session.
 - **[Get Stickies](/docs/build/pcb-electronics)** — get physical Stickies: PCB design and bill of materials.
