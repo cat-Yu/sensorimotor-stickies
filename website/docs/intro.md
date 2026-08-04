@@ -79,7 +79,7 @@ Keep the prebuilt sensing/feedback firmware, but replace the companion app with 
 
 ### Stickies + Your Own Firmware & Control Layer
 
-Program the sensing/feedback firmware itself to support a new sensor using the expansion port, change on-device processing, or expose a service the current BLE API doesn't, and pair it with your own control software. See our **schematics** (TODO).
+Program the sensing/feedback firmware itself to support a new sensor using the expansion port, change on-device processing, or expose a service the current BLE API doesn't, and pair it with your own control software. See our [**schematics**](https://github.com/cat-Yu/sensorimotor-stickies/tree/main/PCB).
 
 ## Where to Go Next
 

@@ -15,8 +15,6 @@ If there's no blink, either the firmware hasn't been flashed yet (continue with 
 
 :::
 
-Stickies are built around the Nordic nRF52832 Bluetooth Low Energy SoC. Firmware only needs to be flashed once, after PCB assembly, over an SWD interface using a pogo-pin probe clip and a J-Link programmer.
-
 :::info[What you'll need]
 
 - A **J-Link programmer** ([J-Link BASE Classic from Segger](https://shop-us.segger.com/product/j%e2%80%91link-base-classic-8-08-00/)) and a [**pogo-pin probe clip**](https://www.adafruit.com/product/5433).
@@ -28,18 +26,21 @@ Stickies are built around the Nordic nRF52832 Bluetooth Low Energy SoC. Firmware
 The firmware flashing workflow has only been tested on macOS and Linux. Windows may work with the same Nordic and Segger tools, but we have not validated it.
 :::
 
-## System Setup
+Stickies are built around the Nordic nRF52832 Bluetooth Low Energy SoC. Firmware only needs to be flashed once, after PCB assembly, over an SWD interface using a pogo-pin probe clip and a J-Link programmer.
 
-1. Install [Visual Studio Code](https://code.visualstudio.com).
-2. Install the [J-Link Software and Documentation Package](https://www.segger.com/downloads/jlink/).
+## Software Setup
+
+* Install [Visual Studio Code](https://code.visualstudio.com).
+* Install the [J-Link Software and Documentation Package](https://www.segger.com/downloads/jlink/).
 
 ## J-Link Setup
 
-3. Connect the pogo pin on the Sticky PCB to the J-Link:
-   - Wire `GND`, `SWDCLK`, `SWDIO`, `VDDNRF` to `GND`, `SWDCLK`, `SWDIO`, and the power supply on the J-Link.
+* Connect the [pogo-pin probe clip](https://www.adafruit.com/product/5433) to the J-Link: From left to right as shown in the image below. Wire `VDD`, `SWDIO`,  `SWDCLK`, `GND`.
+   ![clip Connection](/img/firmware_setup/clip_connection.png)
+* Connect the pogo-pin probe clip to the Sticky PCB. Wire `VDD`, `SWDIO`,  `SWDCLK`, `GND`.
+   ![Jlink Connection](/img/firmware_setup/jlink_connection.png)
+The overall setup should look like the image below.
 ![Connection Overview](/img/firmware_setup/connection_overview.png)
-![Jlink Connection](/img/firmware_setup/jlink_connection.png)
-![clip Connection](/img/firmware_setup/clip_connection.png)
 
 ## Upload the Firmware
 
