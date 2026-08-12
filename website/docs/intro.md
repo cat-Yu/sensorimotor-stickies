@@ -84,6 +84,6 @@ Program the sensing/feedback firmware itself to support a new sensor using the e
 ## Where to Go Next
 
 - **[Use Stickies](/docs/use/firmware-setup)** — you have physical Stickies: flash firmware, attach them to the body, connect to the companion app, and run a session.
-- **[Get Stickies](/docs/build/pcb-electronics)** — get physical Stickies: PCB design and bill of materials.
+- **[Get Stickies](/docs/get/pcb-electronics)** — get physical Stickies: PCB design and ordering assembled boards.
 - **[Develop Stickies](/docs/develop/ble-api)** — build your own software against the exposed BLE API.
 - **[Troubleshooting](/docs/troubleshooting)** — common issues and fixes.

@@ -22,8 +22,8 @@ const Personas: PersonaItem[] = [
   {
     title: 'Get Stickies',
     description:
-      'Get physical Stickies from scratch: PCB design and bill of materials.',
-    to: '/docs/build/pcb-electronics',
+      'Get physical Stickies from scratch: PCB design and ordering assembled boards.',
+    to: '/docs/get/pcb-electronics',
     linkLabel: 'Hardware & Build Guide',
   },
   {

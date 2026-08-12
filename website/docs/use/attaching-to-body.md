@@ -4,17 +4,26 @@ title: Attaching to the Body
 ---
 
 # Attaching to the Body
+![A tactile-sensing patch and two stickies adhered to a forearm using, left to right: waterproof film bandage, kinesiology (KT) tape, and waterproof silicone bandage](/img/figures/adhesive-packaging.png)
+<img
+  src={require('@site/static/img/figures/stickies-in-pouch.png').default}
+  alt="Sensing (yellow) and feedback (blue) stickies with their batteries enclosed in pouches"
+  style={{float: 'right', width: '25%', marginLeft: '1.5rem', marginBottom: '1rem'}}
+/>
+The electronics are packaged as bandage-like modules, as shown on the right: each Sticky and its [LiPo battery](https://www.digikey.com/en/products/detail/tinycircuits/ASR00011/8680975) are enclosed in a breathable, water-resistant, tear-resistant [fabric pouch](https://scratchfreepackaging.com/collections/pouches/products/softsleeve-pouch), then adhered directly to the skin with skin-safe tape, as shown above.
 
-:::tip[Check before you start]
-
-Turn on the switch on the Sticky. Make sure you see a **blinking blue light**, which means the firmware is successfully flashed. You can continue with this guide.
-
-If there's no blink, either the firmware hasn't been flashed yet (skip ahead to **[Firmware Setup & Flashing](/docs/use/firmware-setup)**) or the battery is dead.
-
+:::danger[Important]
+When placing the stickies, it is REQUIRED that the top side (i.e., the side with electronic components with letter `S` or `F`) faces the adhesives, and the bottom side (i.e., the side with battery folded underneath).
 :::
 
-The electronics are packaged as bandage-like modules: each sticky and its detachable rechargeable LiPo battery are enclosed in a breathable, water-resistant, tear-resistant pouch, then adhered directly to the skin with skin-safe tape (medical, kinesiology, or waterproof silicone/film bandages). This keeps the reusable electronics off direct skin contact while allowing the adhesive interface to be swapped per task or wearer.
 
-![A tactile-sensing patch and two stickies adhered to a forearm using, left to right: waterproof film bandage, kinesiology (KT) tape, and waterproof silicone bandage](/img/figures/adhesive-packaging.png)
+## Ahesives Recommendation
+Below are our recommendations, but really, you can use any skin-safe adhesives that hold the Stickies in place.
 
-To attach a single module to the body, stack one battery and one Sticky and fit them into a single sleeve according to the color code (yellow for sensing; blue for feedback). Then attach tape to the enclosed sleeve on desired body location.
+For Stickies：
+- [Silicone medical tape](https://a.co/d/0gOT658b) (our fav!)
+- [Kinesiology tape](https://a.co/d/00s97ep8)
+- [Tattoo aftercare bandage](https://a.co/d/01h4HpyQ)
+
+For tactile patches:
+- [Tattoo aftercare bandage](https://a.co/d/01h4HpyQ)
