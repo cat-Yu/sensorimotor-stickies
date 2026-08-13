@@ -4,7 +4,7 @@
 
 **An Open Reconfigurable On-Body Platform for Closed-Loop Sensorimotor Training**
 
-[![License](https://img.shields.io/badge/License-MIT-b0a740)](LICENSE)
+[![License](https://img.shields.io/badge/License-Non--commercial-b0a740)](LICENSE)
 [![Website](https://img.shields.io/badge/Website-stickies.catherineyu.com-2b6cb0)](https://stickies.catherineyu.com/)
 
 ## Repository structure
