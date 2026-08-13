@@ -99,6 +99,8 @@
   }
 
   .heroText {
+    /* Title/tagline/features read before the illustration once stacked. */
+    order: -1;
     text-align: center;
     /* The bottom padding exists only to match the illustration column's
        height in the side-by-side desktop layout; irrelevant once stacked. */
@@ -111,7 +113,22 @@
   }
 
   .heroTitleRow {
+    /* Side-by-side icon + heading has no room to breathe on narrow
+       viewports and was overflowing the page horizontally — stack
+       instead. */
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
+  }
+
+  .heroTitleIconWrap {
+    /* Overrides the inline width/height (JS measures the text block's
+       rendered height to match the icon to it in the row layout) — that
+       measurement doesn't apply once stacked, and could otherwise blow up
+       to match a tall, wrapped text block. !important is required to beat
+       the inline style. */
+    width: 96px !important;
+    height: 96px !important;
   }
 }
 
