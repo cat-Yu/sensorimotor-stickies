@@ -14,7 +14,7 @@ description: " "
 The electronics are packaged as bandage-like modules, as shown on the right: each Sticky and its [LiPo battery](https://www.digikey.com/en/products/detail/tinycircuits/ASR00011/8680975) are enclosed in a breathable, water-resistant, tear-resistant [fabric pouch](https://scratchfreepackaging.com/collections/pouches/products/softsleeve-pouch), then adhered directly to the skin with skin-safe tape, as shown above.
 
 :::danger[Important]
-When placing the stickies, it is REQUIRED that the top side (i.e., the side with electronic components with letter `S` or `F`) faces the adhesives, and the bottom side (i.e., the side with battery folded underneath).
+When placing the stickies, it is REQUIRED that the top side (i.e., the side with electronic components with letter `S` or `F`) faces the adhesives, and the bottom side (i.e., the side with battery folded underneath) faces the skin.
 :::
 
 

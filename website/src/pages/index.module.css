@@ -90,12 +90,20 @@
 
   .heroInner {
     flex-direction: column;
+    align-items: center;
     gap: 2rem;
     text-align: center;
   }
 
   .heroIllustration {
+    /* A fixed width (matching the desktop flex-basis) instead of
+       shrink-to-fit — otherwise the box's intrinsic width tracks its
+       widest content, which includes the caption text. Caption text
+       length varies per rotating example, so the whole column (silhouette
+       included) was resizing and drifting horizontally every animation
+       cycle. */
     flex-basis: auto;
+    width: min(100%, 320px);
   }
 
   .heroText {
