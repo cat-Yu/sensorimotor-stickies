@@ -1,0 +1,71 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/*
+ * Brand palette, matching the paper's figure color language:
+ *   pink   #ff41c2 — reconfiguration (the site's primary/brand color)
+ *   blue   #2a64f6 — feedback
+ *   orange #ed742e — sensing
+ */
+:root {
+  --sm-pink: #ff41c2;
+  --sm-blue: #2a64f6;
+  --sm-orange: #ed742e;
+
+  /*
+   * ifm-color-primary is used for body-text links, so the base shade is a
+   * darkened, accessible derivative of --sm-pink (contrast ~4.7:1 on white).
+   * The true brand pink lives at the "lightest" end of the ramp for use in
+   * buttons, badges, and large/decorative elements.
+   */
+  --ifm-color-primary: #d6169a;
+  --ifm-color-primary-dark: #c1128c;
+  --ifm-color-primary-darker: #b4108a;
+  --ifm-color-primary-darkest: #940d71;
+  --ifm-color-primary-light: #e8299f;
+  --ifm-color-primary-lighter: #f13fae;
+  --ifm-color-primary-lightest: #ff41c2;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 65, 194, 0.1);
+
+  /*
+   * Structural grayscale, matching the companion app's design system
+   * (ui/theme/Color.kt): the app reserves orange/blue strictly for
+   * sensing/feedback indicators and uses black/white/gray for everything
+   * else. We mirror that ramp here for text, surfaces, and borders so the
+   * site and app read as the same product.
+   */
+  --sm-gray-95: #f2f2f2;
+  --sm-gray-90: #e5e5e5;
+  --sm-gray-70: #b3b3b3;
+  --sm-gray-60: #666666;
+  --sm-gray-40: #999999;
+
+  --ifm-font-color-base: #000000;
+  --ifm-heading-color: #000000;
+  --ifm-background-surface-color: var(--sm-gray-95);
+  --ifm-color-emphasis-100: var(--sm-gray-95);
+  --ifm-color-emphasis-200: var(--sm-gray-90);
+  --ifm-color-emphasis-300: #cccccc;
+  --ifm-color-emphasis-400: var(--sm-gray-70);
+  --ifm-color-emphasis-600: var(--sm-gray-60);
+  --ifm-color-emphasis-700: #4d4d4d;
+  --ifm-color-emphasis-800: #333333;
+  --ifm-color-emphasis-900: #1a1a1a;
+  --ifm-toc-border-color: var(--sm-gray-90);
+  --ifm-table-border-color: var(--sm-gray-90);
+
+  /* Softer, rounder corners echo the app's RoundedCornerShape cards. */
+  --ifm-global-radius: 0.65rem;
+  --ifm-card-border-radius: 0.9rem;
+  --ifm-alert-border-radius: 0.65rem;
+}
+
+/* Infima's default navbar logo height (2rem/32px) is fairly small for a
+   detailed product photo — size it up so it reads clearly. */
+.navbar__logo {
+  height: 2.75rem;
+}

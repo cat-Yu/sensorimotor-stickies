@@ -1,0 +1,176 @@
+/**
+ * CSS files with the .module.css suffix will be treated as CSS modules
+ * and scoped locally.
+ */
+
+.heroBanner {
+  padding: 3rem 0;
+  position: relative;
+  overflow: hidden;
+  /* Flat white, matching the rest of the page, instead of Infima's
+     default light-gray hero tint. */
+  background: var(--ifm-background-color);
+}
+
+.heroInner {
+  display: flex;
+  /* Top-align both columns. Centering equal-height boxes with unequal
+     natural content length left a large empty gap around the shorter
+     (text) column, which visually read as "not the same height" even
+     though the outer boxes matched. Top-alignment keeps both columns
+     anchored together at a fixed point regardless of content length. */
+  align-items: flex-start;
+  gap: 3rem;
+}
+
+.heroIllustration {
+  /* Wider than the SVG itself (150px) so the two-column Sensing/Feedback
+     caption has room for both columns without wrapping. */
+  flex: 0 0 320px;
+}
+
+.heroText {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+  /* Closes the gap between the text column's natural content height and
+     the illustration column's (SVG + fixed-height caption) height, so
+     both columns end at roughly the same point, not just start together. */
+  padding-bottom: 6rem;
+}
+
+.heroTitleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.heroTitleIconWrap {
+  /* Width/height are set inline in JS (ResizeObserver measuring
+     heroTitleTextBlock's actual rendered height) — CSS-only approaches
+     (stretch on the img directly, stretch + aspect-ratio on a wrapper)
+     both hit flexbox/replaced-element/indefinite-size edge cases that
+     made the icon render at its huge natural intrinsic size instead. */
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.heroTitleIcon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.heroTitleTextBlock {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.heroTitleText {
+  margin-bottom: 0.75rem;
+}
+
+.heroText :global(.hero__title),
+.heroText :global(.hero__subtitle) {
+  text-align: left;
+}
+
+.heroText :global(.hero__subtitle) {
+  margin-bottom: 0;
+}
+
+@media screen and (max-width: 900px) {
+  .heroBanner {
+    padding: 2rem;
+  }
+
+  .heroInner {
+    flex-direction: column;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .heroIllustration {
+    flex-basis: auto;
+  }
+
+  .heroText {
+    text-align: center;
+    /* The bottom padding exists only to match the illustration column's
+       height in the side-by-side desktop layout; irrelevant once stacked. */
+    padding-bottom: 0;
+  }
+
+  .heroText :global(.hero__title),
+  .heroText :global(.hero__subtitle) {
+    text-align: center;
+  }
+
+  .heroTitleRow {
+    justify-content: center;
+  }
+}
+
+.kitBanner {
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  background: var(--ifm-background-surface-color);
+}
+
+.kitBannerInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: 1.25rem 1rem;
+  text-align: center;
+}
+
+.ctaGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.kitBannerText {
+  margin: 0;
+  font-weight: 600;
+}
+
+.bottomLinks {
+  padding: 2rem 0 3rem;
+  text-align: center;
+}
+
+.bottomLinksInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Force vertical stacking on narrow phones instead of relying on flex-wrap
+   alone, which was overflowing past the viewport instead of wrapping. */
+@media screen and (max-width: 640px) {
+  .kitBannerInner {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .ctaGroup {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .bottomLinksInner {
+    flex-direction: column;
+  }
+}

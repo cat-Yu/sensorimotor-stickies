@@ -1,0 +1,8 @@
+{
+  "label": "Get Stickies",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "description": "Get physical Stickies: PCB design and ordering assembled boards."
+  }
+}

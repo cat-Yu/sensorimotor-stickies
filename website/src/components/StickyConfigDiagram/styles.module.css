@@ -1,0 +1,121 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.svg {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+}
+
+.markerOuter {
+  fill: white;
+  stroke: var(--ifm-font-color-base);
+  stroke-width: 2;
+}
+
+.sensing {
+  fill: var(--sm-orange);
+}
+
+.feedback {
+  fill: var(--sm-blue);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.markerGroup {
+  animation: fadeIn 0.4s ease;
+}
+
+.caption {
+  margin-top: 1rem;
+  text-align: center;
+  /* Fixed (not min-) height. Must stay constant across all configs —
+     otherwise the row's stretched height changes as the animation cycles,
+     shifting the text column on the right up/down each time. Sized for
+     the tallest single column across all configs (Balance Training's
+     4-line feedback column). */
+  height: 11rem;
+}
+
+.dynamicFade {
+  animation: fadeIn 0.4s ease;
+}
+
+.captionLabel {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--ifm-color-emphasis-600);
+  margin-bottom: 0.15rem;
+}
+
+.captionTitle {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.captionGroups {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  text-align: left;
+}
+
+.captionGroup {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.captionGroupTitle {
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ifm-color-emphasis-500);
+  margin: 0 0 0.2rem;
+}
+
+.captionLine {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  margin: 0.15rem 0;
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.captionSwatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  margin-top: 0.3rem;
+}
+
+.captionSwatch[data-type='sensing'] {
+  background: var(--sm-orange);
+}
+
+.captionSwatch[data-type='feedback'] {
+  background: var(--sm-blue);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .markerGroup,
+  .dynamicFade {
+    animation: none;
+  }
+}
