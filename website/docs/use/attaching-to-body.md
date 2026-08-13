@@ -1,6 +1,7 @@
 ---
 sidebar_position: 3
 title: Attaching to the Body
+description: " "
 ---
 
 # Attaching to the Body
