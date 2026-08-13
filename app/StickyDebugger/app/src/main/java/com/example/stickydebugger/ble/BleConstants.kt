@@ -1,0 +1,27 @@
+package com.example.stickydebugger.ble
+
+import java.util.UUID
+
+object BleConstants {
+    // Base UUID pattern: XXXXXXXX-7374-6963-6b79-535449434b59 ("stickySTICKY")
+
+    // Sensing Service
+    val SENSING_SERVICE_UUID: UUID = UUID.fromString("00010000-7374-6963-6b79-535449434b59")
+    val SENSING_CAPABILITIES_UUID: UUID = UUID.fromString("00010001-7374-6963-6b79-535449434b59")
+    val SENSING_DATA_UUID: UUID = UUID.fromString("00010002-7374-6963-6b79-535449434b59")
+    val SENSING_CONFIG_UUID: UUID = UUID.fromString("00010003-7374-6963-6b79-535449434b59")
+    val SENSING_ECHO_UUID: UUID = UUID.fromString("00010004-7374-6963-6b79-535449434b59")
+    val SENSING_TACTILE_DATA_UUID: UUID = UUID.fromString("00010005-7374-6963-6b79-535449434b59")
+
+    // Feedback Service
+    val FEEDBACK_SERVICE_UUID: UUID = UUID.fromString("00020000-7374-6963-6b79-535449434b59")
+    val MOTOR_COMMAND_UUID: UUID = UUID.fromString("00020001-7374-6963-6b79-535449434b59")
+    val FEEDBACK_ECHO_UUID: UUID = UUID.fromString("00020002-7374-6963-6b79-535449434b59")
+
+    // Device Information Service (standard BLE)
+    val DIS_SERVICE_UUID: UUID = UUID.fromString("0000180a-0000-1000-8000-00805f9b34fb")
+    val MODEL_NUMBER_UUID: UUID = UUID.fromString("00002a24-0000-1000-8000-00805f9b34fb")
+
+    // CCCD (Client Characteristic Configuration Descriptor)
+    val CCCD_UUID: UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
+}
