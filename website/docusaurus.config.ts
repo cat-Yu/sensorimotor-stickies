@@ -75,6 +75,11 @@ const config: Config = {
           label: 'Docs',
         },
         {
+          href: 'https://youtu.be/52ZLJSC1YV0',
+          label: 'Video',
+          position: 'right',
+        },
+        {
           href: 'https://github.com/cat-Yu/sensorimotor-stickies',
           label: 'GitHub',
           position: 'right',

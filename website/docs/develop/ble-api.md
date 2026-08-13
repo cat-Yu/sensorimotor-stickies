@@ -6,7 +6,7 @@ description: " "
 
 # BLE API Reference
 
-Every Sticky is an independent BLE peripheral exposing a role-specific GATT service — **Sensing** or **Feedback** — depending on which firmware it runs (see [How It Works](/docs/intro#how-it-works)). You can build your own software against this API directly, without using the companion app.
+Every Sticky is an independent BLE peripheral exposing a role-specific GATT service — **Sensing** or **Feedback** — depending on which firmware it runs (see [Stickies + Your Own Control Layer](/docs/intro#stickies--your-own-control-layer)). You can build your own software against this API directly, without using the companion app.
 
 ## Sensing service (`0x0001`)
 

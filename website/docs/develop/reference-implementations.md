@@ -6,16 +6,14 @@ description: " "
 
 # Reference Implementations
 
-Two existing Android apps show how to build on top of the [BLE API](/docs/develop/ble-api). Both will be published in this repository.
+We have one open-source reference implementation built on the [BLE API](/docs/develop/ble-api): the [StickyDebugger app](https://github.com/cat-Yu/sensorimotor-stickies/tree/main/app/StickyDebugger), a reference to look at for BLE integration patterns.
 
-## Sensorimotor Stickies (companion app)
+## StickyDebugger
 
-The full companion app described in [Using the App](/docs/use/app-usage): task authoring, device setup, calibration, feedback-policy authoring, and session running, built in Kotlin with Jetpack Compose. This is the reference implementation of the [body-centered configuration model](/docs/intro#three-layers) (Task → Feedback Policy → Session Config) on top of the raw sensing/feedback BLE services.
+A lightweight BLE characterization tool built in Kotlin with Jetpack Compose (MVVM, no DI framework). It connects to multiple sensing and feedback stickies at once and:
+- streams and visualizes live IMU and tactile data
+- sends vibrotactile motor commands for testing
+- measures end-to-end latency (min-offset tracking and RTT echo ping) and packet loss
+- logs session data to CSV
 
-## TactileVis
-
-A lighter-weight Android app focused specifically on visualizing live tactile-sensing data (the 8×8 pressure matrix streamed from a sensing sticky's tactile extension) — a good starting point if you only need to read raw sensor data rather than the full task/policy/calibration workflow.
-
-:::caution[Coming soon]
-Both apps currently live in this project's private working repository and will be published here once the codebase migration is complete.
-:::
+See [Debugger App](/docs/use/app-usage#debugger-app) for how to install and use it, or browse the [source](https://github.com/cat-Yu/sensorimotor-stickies/tree/main/app/StickyDebugger) directly.

@@ -11,8 +11,8 @@ import Heading from '@theme/Heading';
 
 import styles from './index.module.css';
 
-// TODO: replace with the real interest-form URL once it exists.
-const KIT_INTEREST_FORM_URL = 'https://forms.gle/REPLACE_ME';
+const KIT_INTEREST_FORM_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSdqPqao0Dn8-cye1MPYA8BkuK-Y1x6SPdYD5sxZnrJTTeSSXg/viewform';
 const FEATURE_REQUEST_URL =
   'https://github.com/cat-Yu/sensorimotor-stickies/issues/new';
 
