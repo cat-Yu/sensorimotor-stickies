@@ -16,10 +16,9 @@ const config: Config = {
   },
 
   // Set the production url of your site here
-  url: 'https://cat-yu.github.io',
+  url: 'https://stickies.catherineyu.com',
   // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/sensorimotor-stickies/',
+  baseUrl: '/',
 
   // GitHub pages deployment config.
   organizationName: 'cat-Yu', // GitHub org/user name.
@@ -27,11 +26,6 @@ const config: Config = {
   deploymentBranch: 'gh-pages',
 
   onBrokenLinks: 'throw',
-
-  // This site must not be indexed or turn up in search results while the
-  // paper is under anonymous review. Adds a noindex/nofollow meta tag to
-  // every page and skips sitemap.xml generation.
-  noIndex: true,
 
   i18n: {
     defaultLocale: 'en',
