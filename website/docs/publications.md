@@ -19,7 +19,7 @@ Tianhong Catherine Yu, Jiwei Zheng, Chi-Jung Lee, Qifeng Yang, Tingyu Cheng, Qiu
 
 <div style={{display: 'flex', gap: '0.75rem', flexWrap: 'wrap', margin: '1rem 0'}}>
   <button className="button button--secondary" disabled>Paper (DOI) — Coming Soon</button>
-  <button className="button button--secondary" disabled>arXiv — Coming Soon</button>
+  <a className="button button--secondary" href="https://arxiv.org/abs/2608.13412" target="_blank" rel="noopener noreferrer">arXiv</a>
   <a className="button button--primary" href="https://youtu.be/ZPcI8xOqQ90" target="_blank" rel="noopener noreferrer">Short Video</a>
   <a className="button button--primary" href="https://youtu.be/52ZLJSC1YV0" target="_blank" rel="noopener noreferrer">Long Video</a>
 </div>
